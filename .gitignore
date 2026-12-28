@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+.expo/
+.env
+.env.*
+!.env.example
+*.local
+*.tsbuildinfo
+supabase/.temp/
+**/.claude/
+.github/modernize/.runtime/

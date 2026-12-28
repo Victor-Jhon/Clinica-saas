@@ -1,0 +1,19 @@
+{
+  "name": "clinicflow",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "admin:dev": "npm run dev --workspace=@clinicflow/admin",
+    "platform:dev": "npm run dev --workspace=@clinicflow/platform",
+    "mobile:start": "npm run start --workspace=@clinicflow/mobile",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

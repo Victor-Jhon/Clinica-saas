@@ -1,0 +1,72 @@
+{
+  "version": "5",
+  "redirects": {
+    "https://esm.sh/@supabase/supabase-js@2": "https://esm.sh/@supabase/supabase-js@2.121.0"
+  },
+  "remote": {
+    "https://esm.sh/@supabase/supabase-js@2.121.0": "08b9b5f91e81806f5b8bbeea9951f7e8c271694b56f67faee42af1bb96be1242"
+  },
+  "workspace": {
+    "members": {
+      "apps/admin": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@supabase/ssr@~0.12.7",
+            "npm:@supabase/supabase-js@^2.121.0",
+            "npm:@tailwindcss/turbopack@4.3.3",
+            "npm:@types/node@20",
+            "npm:@types/react-dom@19",
+            "npm:@types/react@19",
+            "npm:babel-plugin-react-compiler@1.0.0",
+            "npm:eslint-config-next@16.5.3",
+            "npm:eslint@10",
+            "npm:next@16.5.3",
+            "npm:react-dom@19.3.1",
+            "npm:react@19.3.1",
+            "npm:tailwindcss@4.3.3",
+            "npm:typescript@5"
+          ]
+        }
+      },
+      "apps/mobile": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@types/react@19.3",
+            "npm:expo-status-bar@~58.0.6",
+            "npm:expo@~58.1.5",
+            "npm:react-native@0.88.2",
+            "npm:react@19.3.0",
+            "npm:typescript@~6.0.3"
+          ]
+        }
+      },
+      "apps/platform": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@supabase/ssr@~0.12.7",
+            "npm:@supabase/supabase-js@^2.121.0",
+            "npm:@tailwindcss/turbopack@4.3.3",
+            "npm:@types/node@20",
+            "npm:@types/react-dom@19",
+            "npm:@types/react@19",
+            "npm:babel-plugin-react-compiler@1.0.0",
+            "npm:eslint-config-next@16.5.3",
+            "npm:eslint@10",
+            "npm:next@16.5.3",
+            "npm:react-dom@19.3.1",
+            "npm:react@19.3.1",
+            "npm:tailwindcss@4.3.3",
+            "npm:typescript@5"
+          ]
+        }
+      },
+      "packages/shared": {
+        "packageJson": {
+          "dependencies": [
+            "npm:typescript@^5.7.3"
+          ]
+        }
+      }
+    }
+  }
+}

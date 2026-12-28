@@ -1,19 +1,49 @@
-# Clinica-saas 
+# ClinicFlow
 
-**ClinicFlow — Gestão Inteligente para Clínicas**
+ClinicFlow é uma plataforma SaaS de gestão para clínicas de fisioterapia, Pilates, reabilitação e estabelecimentos de saúde que trabalham com agendamento.
 
-Plataforma SaaS de gestão para clínicas de fisioterapia, Pilates e estabelecimentos de saúde. O projeto tem como objetivo simplificar o gerenciamento de pacientes, profissionais, agendamentos, planos, sessões e pagamentos.
+## Ambientes
 
-A solução contará com um aplicativo mobile para pacientes (Android e iOS), um painel administrativo web para clínicas e um painel de gerenciamento da plataforma.
+- Aplicativo mobile para pacientes
+- Painel administrativo para clínicas
+- Painel administrativo do proprietário da plataforma
 
-**Tecnologias previstas:**
-- React Native + Expo
-- TypeScript
-- Next.js
-- Supabase
-- PostgreSQL
-- Expo Notifications
+## Stack inicial
 
-**Modelo de negócio:** SaaS com planos de assinatura mensal, permitindo que múltiplas clínicas utilizem a plataforma de forma independente e segura.
+- React Native com Expo e TypeScript
+- Next.js, TypeScript e Tailwind CSS
+- Supabase, PostgreSQL, Auth e Row Level Security
+- GitHub, Vercel e Expo Application Services
 
-**Objetivo:** oferecer uma solução moderna, intuitiva e escalável para digitalizar a gestão de clínicas e melhorar a experiência dos pacientes.
+## Estado atual
+
+Base funcional em desenvolvimento:
+
+- Autenticação inicial nos painéis web
+- Cadastro e suspensão de clínicas no painel SaaS
+- Fluxo de convites e definição de senha, validado pelo operador
+
+O fluxo de convites foi validado pelo operador. Consulte [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) para os procedimentos de implantação da Edge Function e configuração do template de e-mail.
+
+## Desenvolvimento
+
+```bash
+npm install
+npm run admin:dev
+npm run platform:dev
+npm run mobile:start
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Estrutura inicial
+
+- `apps/mobile`: aplicativo dos pacientes
+- `apps/admin`: painel administrativo das clínicas
+- `apps/platform`: painel administrativo da plataforma
+- `packages/shared`: tipos e utilitários compartilhados
+- `docs`: arquitetura, dados, segurança e operação
+- `agents`: instruções dos agentes de qualidade
+
+Consulte [PROJECT.md](PROJECT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [ROADMAP.md](ROADMAP.md).

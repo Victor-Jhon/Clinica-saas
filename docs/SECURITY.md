@@ -66,3 +66,31 @@ Agendamento, cancelamento, mudança de status, pagamento, alteração cadastral 
 - O role não deve depender apenas de user metadata.
 - Os painéis consultam membership ativo no banco.
 - RLS permanece obrigatório para todas as operações futuras.
+
+## Cadastro de pacientes
+
+- A migration `20261228130000_patient_management.sql` é aditiva e está aguardando aplicação após revisão; não foi executada no projeto remoto.
+- Os dados administrativos/identificadores ficam em tabela separada com RLS, inacessível ao perfil `health_professional`.
+- O vínculo a um profissional é uma referência ao membership ativo e da mesma clínica, validado pelo banco; RLS limita profissionais aos pacientes atribuídos.
+- As escritas usam funções transacionais que validam sessão, papel e clínica. A interface não é uma fronteira de segurança.
+- Não há privilégios de exclusão física para os clientes. Arquivar/restaurar é restrito a `clinic_admin`.
+- Auditoria guarda ator, instante, operação e nomes dos campos alterados, nunca valores antigos/novos de PII.
+- Nenhum cadastro público ou acesso pelo app mobile foi adicionado.
+- Pagamentos e históricos de atendimento não existem no banco; a interface informa que esses módulos estão pendentes, sem criar registros fictícios.
+
+## Gestão de memberships
+
+- A migration `20261230103300_clinic_membership_management.sql` está somente no repositório local e não foi aplicada ao Supabase remoto.
+- Listagem de e-mails, auditoria e alteração de status são executadas por funções protegidas no banco; a tabela de memberships não recebe permissão de escrita direta dos clientes.
+- O backend verifica perfil e `clinic_id`, bloqueia auto-desativação e serializa as alterações por clínica para impedir que concorrência desative o último administrador ativo.
+- Administradores de clínica podem alterar somente memberships de recepcionistas e profissionais da própria clínica. Somente o proprietário da plataforma pode alterar memberships de administradores.
+- A trilha registra ator, clínica, membership, horário e ação; não copia e-mails nem outros dados pessoais para os registros de auditoria.
+
+## Perfis e disponibilidade profissional
+
+- A migration `20261230110300_professional_availability.sql` está somente local e não foi aplicada ao Supabase.
+- Perfis são vinculados ao membership ativo de profissional de saúde da mesma clínica; não há cadastro público nem criação de uma segunda conta.
+- Administradores gerenciam dados profissionais e horários; recepcionistas consultam; profissionais só consultam os próprios dados.
+- Escritas são RPCs `SECURITY DEFINER` com `search_path` fixo, autorização de clínica/papel e validação de vínculo ativo. A tabela não concede escrita direta ao cliente.
+- Horários usam o fuso IANA da clínica e não podem se sobrepor. Auditoria guarda ator, momento, ação e nomes de campos, sem valores de registro profissional.
+- Testes de isolamento, privilégios e concorrência continuam pendentes para ambiente não produtivo.

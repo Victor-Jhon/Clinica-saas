@@ -15,12 +15,13 @@
 - [x] Criar modelo inicial de dados e migration versionada
 - [x] Implementar autenticação inicial dos painéis
 - [x] Implementar RLS inicial para clínicas e memberships
-- [ ] Completar testes RLS com usuários fictícios
+- [ ] Completar testes RLS com usuários fictícios em ambiente não produtivo
 
 ## Fase 2 — MVP administrativo
 
-- Cadastro de usuários e pacientes
-- Gestão de profissionais e disponibilidade
+- [x] Implementar módulo local de cadastro/gestão de pacientes (migration pendente de aplicação e teste RLS remoto)
+- [x] Implementar gestão básica local da equipe (convites, listagem, ativação/desativação e auditoria; migrations pendentes de aplicação e teste RLS)
+- [x] Implementar localmente perfis profissionais e disponibilidade semanal (migration pendente de backup/revisão/testes RLS)
 - Agenda e agendamentos
 - Presença, falta e cancelamento
 - Planos e controle de sessões
@@ -39,7 +40,7 @@
 ## Fase 4 — Plataforma SaaS
 
 - [x] Gestão básica de clínicas (cadastro, listagem, suspensão e reativação)
-- [ ] Convites para administradores e equipe (código local concluído; migration e Edge Function aguardam configuração externa)
+- [x] Convites para administradores e equipe (fluxo de aceite confirmado pelo operador)
 - Gestão de memberships e assinaturas
 - Planos comerciais
 - Controle de inadimplência

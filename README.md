@@ -22,8 +22,9 @@ Base funcional em desenvolvimento:
 - Autenticação inicial nos painéis web
 - Cadastro e suspensão de clínicas no painel SaaS
 - Fluxo de convites e definição de senha, validado pelo operador
+- Módulo local de pacientes com busca, edição, permissões e arquivamento; migration ainda pendente de aplicação/revisão no Supabase
 
-O fluxo de convites foi validado pelo operador. Consulte [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) para os procedimentos de implantação da Edge Function e configuração do template de e-mail.
+O fluxo de convites foi validado pelo operador. Antes de habilitar pacientes no backend, revise as instruções em [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md); a migration ainda não foi aplicada ao Supabase.
 
 ## Desenvolvimento
 

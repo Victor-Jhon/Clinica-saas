@@ -9,6 +9,8 @@ export default function ClinicDashboard() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [canManageTeam, setCanManageTeam] = useState(false);
+  const [canViewPatients, setCanViewPatients] = useState(false);
+  const [canViewProfessionals, setCanViewProfessionals] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -33,6 +35,12 @@ export default function ClinicDashboard() {
       const roles = memberships.map((membership) => String(membership.role));
       setRole(roles.join(", "));
       setCanManageTeam(roles.includes("clinic_admin"));
+      setCanViewPatients(roles.some((membershipRole) =>
+        ["clinic_admin", "receptionist", "health_professional"].includes(membershipRole),
+      ));
+      setCanViewProfessionals(roles.some((membershipRole) =>
+        ["clinic_admin", "receptionist", "health_professional"].includes(membershipRole),
+      ));
       setLoading(false);
     });
   }, [router]);
@@ -64,15 +72,35 @@ export default function ClinicDashboard() {
       <section className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
         <p className="text-sm font-medium text-[#61756f]">Painel da clínica</p>
         <h1 className="mt-2 text-3xl font-semibold">Bem-vindo</h1>
-        {canManageTeam && (
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard/team")}
-            className="mt-5 rounded-xl bg-[#1d5c4f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#17493f]"
-          >
-            Gerenciar equipe
-          </button>
-        )}
+        <div className="mt-5 flex flex-wrap gap-3">
+          {canViewPatients && (
+            <button
+              type="button"
+              onClick={() => router.push("/dashboard/patients")}
+              className="rounded-xl bg-[#1d5c4f] px-5 py-3 text-sm font-semibold text-white hover:bg-[#17493f]"
+            >
+              Gerenciar pacientes
+            </button>
+          )}
+          {canViewProfessionals && (
+            <button
+              type="button"
+              onClick={() => router.push("/dashboard/professionals")}
+              className="rounded-xl border border-[#d6e1dd] bg-white px-5 py-3 text-sm font-semibold hover:bg-[#f4f7f6]"
+            >
+              Profissionais e horários
+            </button>
+          )}
+          {canManageTeam && (
+            <button
+              type="button"
+              onClick={() => router.push("/dashboard/team")}
+              className="rounded-xl border border-[#d6e1dd] bg-white px-5 py-3 text-sm font-semibold hover:bg-[#f4f7f6]"
+            >
+              Gerenciar equipe
+            </button>
+          )}
+        </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {["Pacientes", "Profissionais", "Agendamentos"].map((item) => (
             <article key={item} className="rounded-2xl border border-[#dde7e3] bg-white p-6">
